@@ -1,7 +1,3 @@
-
-
-
-
 import express from 'express';
 import cors from 'cors';
 import { getDbStatus } from './config/db.js';
@@ -16,6 +12,7 @@ import notificationRoutes from './routes/notificationRoutes.js';
 import emergencyRoutes from './routes/emergencyRoutes.js';
 import bedRoutes from './routes/bedRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
+import aiRoutes from './routes/aiRoutes.js';
 import { errorHandler, notFound } from './middleware/errorMiddleware.js';
 
 export const createApiRouter = () => {
@@ -44,6 +41,7 @@ export const createApiRouter = () => {
   api.use('/emergency', emergencyRoutes);
   api.use('/beds', bedRoutes);
   api.use('/chat', chatRoutes);
+  api.use('/ai', aiRoutes);
 
   api.use(notFound);
   api.use(errorHandler);
@@ -74,7 +72,8 @@ export const createBackendApp = () => {
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin || allowedOrigins.has(origin)) {
+        const normalizedOrigin = origin ? origin.replace(/\/+$/, '') : '';
+        if (!origin || allowedOrigins.has(normalizedOrigin)) {
           return callback(null, true);
         }
 
