@@ -14,6 +14,7 @@ const DOCTOR_TITLES = {
   '/doctor/medical-records': 'Medical Records',
   '/doctor/prescriptions': 'Prescriptions',
   '/doctor/availability': 'Availability',
+  '/doctor/ai-assistant': 'Meridian AI Assistant',
   '/doctor/notifications': 'Notifications',
   '/doctor/profile': 'Doctor Profile',
 };

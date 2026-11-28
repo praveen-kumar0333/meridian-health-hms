@@ -11,6 +11,7 @@ import LoginPage from './pages/auth/LoginPage.jsx';
 import RegisterPage from './pages/auth/RegisterPage.jsx';
 import NotificationsPage from './pages/shared/NotificationsPage.jsx';
 import ProfilePage from './pages/shared/ProfilePage.jsx';
+import AIChatbot from './pages/AIChatbot.jsx';
 
 import AdminOverview from './pages/admin/AdminOverview.jsx';
 import AdminEmergency from './pages/admin/AdminEmergency.jsx';
@@ -77,6 +78,7 @@ export default function App() {
                 <Route path="medical-records" element={<AdminMedicalRecords />} />
                 <Route path="billing" element={<AdminBilling />} />
                 <Route path="revenue" element={<AdminRevenue />} />
+                <Route path="ai-assistant" element={<AIChatbot />} />
                 <Route path="notifications" element={<AdminNotifications />} />
                 <Route path="profile" element={<ProfilePage />} />
               </Route>
@@ -92,6 +94,7 @@ export default function App() {
                 <Route path="medical-records" element={<DoctorMedicalRecords />} />
                 <Route path="prescriptions" element={<DoctorPrescriptions />} />
                 <Route path="availability" element={<DoctorAvailability />} />
+                <Route path="ai-assistant" element={<AIChatbot />} />
                 <Route path="notifications" element={<NotificationsPage />} />
                 <Route path="profile" element={<ProfilePage />} />
               </Route>
@@ -108,6 +111,7 @@ export default function App() {
                 <Route path="medical-records" element={<PatientMedicalRecords />} />
                 <Route path="prescriptions" element={<PatientPrescriptions />} />
                 <Route path="billing" element={<PatientBilling />} />
+                <Route path="ai-assistant" element={<AIChatbot />} />
                 <Route path="notifications" element={<NotificationsPage />} />
                 <Route path="profile" element={<ProfilePage />} />
               </Route>

@@ -15,6 +15,7 @@ const PATIENT_TITLES = {
   '/patient/medical-records': 'My Medical Records',
   '/patient/prescriptions': 'My Prescriptions',
   '/patient/billing': 'My Billing',
+  '/patient/ai-assistant': 'Meridian AI Assistant',
   '/patient/notifications': 'Notifications',
   '/patient/profile': 'Patient Profile',
 };

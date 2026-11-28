@@ -16,6 +16,7 @@ const ADMIN_TITLES = {
   '/admin/medical-records': 'Medical Records',
   '/admin/billing': 'Billing & Invoices',
   '/admin/revenue': 'Revenue Analytics',
+  '/admin/ai-assistant': 'Meridian AI Assistant',
   '/admin/notifications': 'Notifications',
   '/admin/profile': 'Admin Profile',
 };
