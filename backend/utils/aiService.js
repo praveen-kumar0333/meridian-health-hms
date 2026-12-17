@@ -523,9 +523,7 @@ export const synthesizeMurfSpeech = async (rawText) => {
         text: speechText,
         voiceId: 'en-US-natalie',
         format: 'MP3',
-        modelVersion: 'GEN2',
         channelType: 'MONO',
-        encodeAsBase64: true,
       }),
       signal: controller.signal,
     });
@@ -533,6 +531,9 @@ export const synthesizeMurfSpeech = async (rawText) => {
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
+      const upstreamDetail = data?.errorMessage || data?.message || '';
+      console.error('[Murf TTS Error]', response.status, upstreamDetail);
+
       if (response.status === 429) {
         const err = new Error('Voice synthesis quota reached. Please try again later.');
         err.statusCode = 429;
@@ -540,9 +541,25 @@ export const synthesizeMurfSpeech = async (rawText) => {
         throw err;
       }
       if (response.status === 401 || response.status === 403) {
-        const err = new Error('Voice service authentication failed. Text replies remain available.');
+        const err = new Error(
+          upstreamDetail || 'Voice service authentication failed. Please verify the Murf API key.'
+        );
         err.statusCode = 502;
         err.code = 'MURF_AUTH_ERROR';
+        throw err;
+      }
+      if (response.status === 402) {
+        const err = new Error('Murf account has insufficient credits for voice playback.');
+        err.statusCode = 402;
+        err.code = 'MURF_INSUFFICIENT_CREDITS';
+        throw err;
+      }
+      if (response.status === 400) {
+        const err = new Error(
+          upstreamDetail || 'Voice synthesis request was rejected by Murf API.'
+        );
+        err.statusCode = 400;
+        err.code = 'MURF_BAD_REQUEST';
         throw err;
       }
       const err = new Error('Voice playback service returned an error. Please try again.');
@@ -551,17 +568,17 @@ export const synthesizeMurfSpeech = async (rawText) => {
       throw err;
     }
 
-    if (data?.encodedAudio) {
-      return {
-        audioDataUrl: `data:audio/mpeg;base64,${data.encodedAudio}`,
-        audioLength: data.audioLength || null,
-      };
-    }
-
     if (data?.audioFile) {
       return {
         audioUrl: data.audioFile,
-        audioLength: data.audioLength || null,
+        audioLength: data.audioLengthInSeconds ?? data.audioLength ?? null,
+      };
+    }
+
+    if (data?.encodedAudio) {
+      return {
+        audioDataUrl: `data:audio/mpeg;base64,${data.encodedAudio}`,
+        audioLength: data.audioLengthInSeconds ?? data.audioLength ?? null,
       };
     }
 

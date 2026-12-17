@@ -81,7 +81,17 @@ export default function VoiceControls({ text }) {
       setAudioSrc(resolvedSrc);
       const audio = createAudioElement(resolvedSrc);
       announcePlay();
-      await audio.play();
+      try {
+        await audio.play();
+      } catch (playErr) {
+        if (playErr?.name === 'NotAllowedError') {
+          setPlaybackState('paused');
+          setErrorMsg('Audio ready — click Play to listen.');
+        } else {
+          setPlaybackState('idle');
+          setErrorMsg('Audio playback failed in this browser.');
+        }
+      }
     } catch (err) {
       setErrorMsg(
         getErrorMessage(err, 'Voice playback is currently unavailable. You can continue reading text replies.')
@@ -92,6 +102,7 @@ export default function VoiceControls({ text }) {
   };
 
   const handlePlayPause = async () => {
+    setErrorMsg('');
     if (!audioRef.current) {
       await handleListen();
       return;
@@ -110,6 +121,7 @@ export default function VoiceControls({ text }) {
   };
 
   const handleReplay = async () => {
+    setErrorMsg('');
     if (!audioSrc) {
       await handleListen();
       return;
